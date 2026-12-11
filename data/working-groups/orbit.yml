@@ -185,7 +185,7 @@ projects:
   compatible_with: [openssf-scorecard]
 - id: osps-baseline
   name: OSPS Baseline
-  insights: ossf/security-baseline
+  url: https://baseline.openssf.org/
   openssf_url: https://openssf.org/projects/osps-baseline/
   logo: https://raw.githubusercontent.com/ossf/artwork/a2fab1660b77cafa00925666bb8f07596e86e1a9/projects/baseline/baseline_logo.svg
   description: >-
