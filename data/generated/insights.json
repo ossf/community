@@ -478,7 +478,7 @@
     }
   },
   {
-    "target": "https://github.com/mindersec/minder/blob/main/.github/security-insights.yml",
+    "target": "https://raw.githubusercontent.com/mindersec/minder/main/.github/security-insights.yml",
     "owner": "mindersec",
     "repo": "minder",
     "path": ".github/security-insights.yml",
@@ -1088,7 +1088,7 @@
     "repo": "guac",
     "path": "SECURITY-INSIGHTS.yml",
     "status": "invalid",
-    "error": "error unmarshalling SI: [7:3] unknown field \"project-url\"\n   4 |   last-updated: '2023-10-04'\n   5 |   last-reviewed: '2023-10-04'\n   6 |   commit-hash: 24dc68f69cc0ceb9783fbbae8f45893577f6a3de\n\u003e  7 |   project-url: https://github.com/guacsec/guac\n         ^\n   8 |   project-release: '0.2.0'\n   9 |   changelog: https://github.com/guacsec/guac/releases\n  10 |   license: https://github.com/guacsec/guac/blob/main/LICENSE\n  11 | ",
+    "error": "error unmarshalling SI: [9:3] unknown field \"changelog\"\n   6 |   commit-hash: 24dc68f69cc0ceb9783fbbae8f45893577f6a3de\n   7 |   project-url: https://github.com/guacsec/guac\n   8 |   project-release: '0.2.0'\n\u003e  9 |   changelog: https://github.com/guacsec/guac/releases\n         ^\n  10 |   license: https://github.com/guacsec/guac/blob/main/LICENSE\n  11 | project-lifecycle:\n  12 |   status: active\n  13 |   ",
     "schema-version": "1.0.0"
   },
   {
