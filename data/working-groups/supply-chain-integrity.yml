@@ -60,6 +60,30 @@ projects:
   description: >-
     A pluggable compliance audit framework that helps projects conform to software engineering best practices. It provides infrastructure for running compliance audits, generating cryptographic attestations, and automating remediation workflows.
   kind: project
+  url: https://darnitdevorg.github.io/
+  relationships:
+  - kind: implements
+    target: osps-baseline
+    note: Darnit evaluates OSPS Baseline conformance and remediates gaps
+    status: confirmed
+  - kind: produces
+    target: in-toto-attestation
+    status: confirmed
+    note: Darnit generates in-toto attestations
+  - kind: produces
+    target: security-insights
+    status: confirmed
+    note: Darnit generates Security Insights files
+  personas:
+  - id: developer
+    note: Developers use Darnit to evaluate and remediate security posture and practices.
+  problems:
+  - id: security-posture
+    note: >-
+      Darnit evaluates the project security posture and remediates gaps.
+  - id: secure-configuration
+    note: >-
+      Darnit identifies and remediates misconfigured repositories.
 - id: gittuf
   name: gittuf
   insights: gittuf/gittuf
