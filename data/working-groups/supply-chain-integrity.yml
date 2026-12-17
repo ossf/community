@@ -257,13 +257,13 @@ projects:
   relationships:
   - kind: produces
     target: sbom
-    status: needs-review
+    status: confirmed
     note: >-
       Generates and bundles SBOMs for packaged container images and files using Syft, keeping
       component inventories available wherever the package is delivered.
   - kind: implements
     target: sigstore
-    status: needs-review
+    status: confirmed
     note: >-
       Uses Sigstore for package signing and verification, binding package metadata
       and file checksums to a verifiable signer.
