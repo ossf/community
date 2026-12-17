@@ -248,12 +248,22 @@ projects:
   openssf_url: https://openssf.org/projects/zarf/
   logo: https://raw.githubusercontent.com/ossf/artwork/a2fab1660b77cafa00925666bb8f07596e86e1a9/projects/zarf/zarf.svg
   description: >-
-    Enables continuous software delivery onto air-gapped, disconnected, or otherwise constrained
-    systems by bundling applications and their dependencies into portable packages.
+    A secure software delivery tool that packages applications, dependencies, and deployment
+    configuration for repeatable delivery across connected, disconnected, and air-gapped
+    environments. Combines portable packages, SBOM generation, and package signing and
+    verification. Zarf can help teams decide whether to trust the software they deploy,
+    with evidence to support that decision.
   kind: project
   relationships:
   - kind: produces
     target: sbom
-    status: needs-review
+    status: confirmed
     note: >-
-      Generates SBOMs for the images and components it bundles into air-gapped packages.
+      Generates and bundles SBOMs for packaged container images and files using Syft, keeping
+      component inventories available wherever the package is delivered.
+  - kind: implements
+    target: sigstore
+    status: confirmed
+    note: >-
+      Uses Sigstore for package signing and verification, binding package metadata
+      and file checksums to a verifiable signer.
