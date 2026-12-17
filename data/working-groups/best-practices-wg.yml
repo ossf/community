@@ -41,7 +41,7 @@ working_group:
   kind: working-group
 projects:
 - id: best-practices-badge
-  name: Best Practices Badge
+  name: OpenSSF Best Practices Badge
   insights: ossf/best-practices-badge
   openssf_url: https://openssf.org/projects/best-practices-badge/
   logo: https://raw.githubusercontent.com/ossf/artwork/a2fab1660b77cafa00925666bb8f07596e86e1a9/projects/best_practices_badge/bestpracticesbadge.svg
@@ -49,6 +49,19 @@ projects:
     A voluntary self-certification program that lets open source projects demonstrate they
     follow recognized development best practices.
   kind: project
+  relationships:
+  - kind: consumes
+    target: security-insights
+    status: confirmed
+    note: >-
+      The badge system reads a project's security-insights.yml file and infers
+      badge criteria answers from it.
+  - kind: implements
+    target: osps-baseline
+    status: confirmed
+    note: >-
+      The badge's baseline-1/2/3 levels are built from the OSPS Baseline
+      controls, and its metal criteria map to them.
   personas:
   - id: developer
     note: >-
