@@ -17,8 +17,236 @@
     "target": "ossf/best-practices-badge",
     "owner": "ossf",
     "repo": "best-practices-badge",
-    "status": "not-found",
-    "error": "security insights file not found: ossf/best-practices-badge"
+    "path": "security-insights.yml",
+    "status": "ok",
+    "schema-version": "2.2.0",
+    "insights": {
+      "header": {
+        "last-reviewed": "2026-12-17",
+        "last-updated": "2026-12-17",
+        "schema-version": "2.2.0",
+        "url": "https://raw.githubusercontent.com/ossf/best-practices-badge/main/security-insights.yml",
+        "comment": "This is a single-repository Security Insights file: it carries both a\nproject section and a repository section. The badge project lives in one\nrepository (ossf/best-practices-badge), so there is no parent/child split.\n"
+      },
+      "project": {
+        "name": "OpenSSF Best Practices Badge",
+        "homepage": "https://www.bestpractices.dev",
+        "steward": {
+          "uri": "https://openssf.org",
+          "comment": "The OpenSSF (Open Source Security Foundation) provides sustained\nsupport for the project's development as free and open-source\nsoftware.\n"
+        },
+        "administrators": [
+          {
+            "name": "David A. Wheeler",
+            "primary": true,
+            "affiliation": "The Linux Foundation",
+            "social": "https://github.com/david-a-wheeler"
+          },
+          {
+            "name": "Christopher \"CRob\" Robinson",
+            "primary": false,
+            "affiliation": "The Linux Foundation",
+            "social": "https://github.com/SecurityCRob"
+          },
+          {
+            "name": "Tony Hansen",
+            "primary": false,
+            "affiliation": "AT\u0026T",
+            "social": "https://github.com/TonyLHansen"
+          },
+          {
+            "name": "Toine Siebelink",
+            "primary": false,
+            "affiliation": "Ericsson",
+            "social": "https://github.com/toine-at-est"
+          }
+        ],
+        "repositories": [
+          {
+            "name": "best-practices-badge",
+            "comment": "The main repository for the project. It holds the Rails web application,\nthe badge criteria, the tests, and the documentation.\n",
+            "url": "https://github.com/ossf/best-practices-badge"
+          }
+        ],
+        "vulnerability-reporting": {
+          "reports-accepted": true,
+          "bug-bounty-available": false,
+          "comment": "We prefer that vulnerability reports go through GitHub's private\nvulnerability reporting. Open the repository's Security tab and use\n\"Report a vulnerability\". SECURITY.md describes this method and the\nfallback options, which ask reporters to use transport-layer email\nencryption. We credit reporters who want credit and we welcome patches.\n",
+          "policy": "https://github.com/ossf/best-practices-badge/blob/main/SECURITY.md"
+        },
+        "documentation": {
+          "code-of-conduct": "https://github.com/ossf/best-practices-badge/blob/main/CODE_OF_CONDUCT.md"
+        }
+      },
+      "repository": {
+        "status": "active",
+        "url": "https://github.com/ossf/best-practices-badge",
+        "accepts-change-request": true,
+        "accepts-automated-change-request": true,
+        "core-team": [
+          {
+            "name": "David A. Wheeler",
+            "primary": true,
+            "affiliation": "The Linux Foundation",
+            "social": "https://github.com/david-a-wheeler"
+          },
+          {
+            "name": "Christopher \"CRob\" Robinson",
+            "primary": false,
+            "affiliation": "The Linux Foundation",
+            "social": "https://github.com/SecurityCRob"
+          },
+          {
+            "name": "Tony Hansen",
+            "primary": false,
+            "affiliation": "AT\u0026T",
+            "social": "https://github.com/TonyLHansen"
+          },
+          {
+            "name": "Toine Siebelink",
+            "primary": false,
+            "affiliation": "Ericsson",
+            "social": "https://github.com/toine-at-est"
+          }
+        ],
+        "license": {
+          "url": "https://github.com/ossf/best-practices-badge/blob/main/LICENSE",
+          "expression": "MIT"
+        },
+        "security": {
+          "assessments": {
+            "self": {
+              "comment": "The project maintains a security assurance case. It records ongoing\nthreat and attack modeling, the security requirements, and the\nreasoning for why the maintainers believe the system is adequately\nsecure. It is updated as the system changes.\n",
+              "name": "Security assurance case",
+              "evidence": "https://github.com/ossf/best-practices-badge/blob/main/docs/assurance-case.md"
+            }
+          },
+          "tools": [
+            {
+              "name": "Brakeman",
+              "type": "SAST",
+              "comment": "Brakeman is static analysis for the Rails application. It runs in\ncontinuous integration and gates the main branch. Accepted findings\nare recorded in config/brakeman.ignore.\n",
+              "rulesets": [
+                "default"
+              ],
+              "integration": {
+                "adhoc": true,
+                "ci": true,
+                "release": false
+              },
+              "results": {
+                "ci": {
+                  "name": "Brakeman SAST scan results",
+                  "location": "https://github.com/ossf/best-practices-badge/actions/workflows/brakeman.yml",
+                  "predicate-uri": "https://intoto.SAST"
+                }
+              }
+            },
+            {
+              "name": "CodeQL",
+              "type": "SAST",
+              "comment": "GitHub CodeQL analyzes the Ruby, JavaScript/TypeScript, and GitHub\nActions code. It runs in continuous integration.\n",
+              "rulesets": [
+                "default"
+              ],
+              "integration": {
+                "adhoc": true,
+                "ci": true,
+                "release": false
+              },
+              "results": {
+                "ci": {
+                  "name": "CodeQL SAST scan results",
+                  "location": "https://github.com/ossf/best-practices-badge/actions/workflows/codeql.yml",
+                  "predicate-uri": "https://intoto.SAST"
+                }
+              }
+            },
+            {
+              "name": "bundler-audit",
+              "type": "SCA",
+              "comment": "bundler-audit checks Gemfile.lock against the Ruby advisory database\nfor gems with known vulnerabilities. It runs in continuous\nintegration.\n",
+              "rulesets": [
+                "default"
+              ],
+              "integration": {
+                "adhoc": true,
+                "ci": true,
+                "release": false
+              },
+              "results": {
+                "ci": {
+                  "name": "bundler-audit SCA scan results",
+                  "location": "https://github.com/ossf/best-practices-badge/actions/workflows/bundle_audit.yml",
+                  "predicate-uri": "https://intoto.SCA"
+                }
+              }
+            },
+            {
+              "name": "Dependabot",
+              "type": "SCA",
+              "comment": "GitHub Dependabot watches dependencies for known vulnerabilities and\nproposes updates as pull requests.\n",
+              "rulesets": [
+                "default"
+              ],
+              "integration": {
+                "adhoc": true,
+                "ci": false,
+                "release": false
+              },
+              "results": {}
+            },
+            {
+              "name": "license_finder",
+              "type": "other",
+              "comment": "license_finder checks the licenses of reused components. Approved\nlicenses are recorded in docs/dependency_decisions.yml. It runs in\ncontinuous integration and gates the main branch.\n",
+              "rulesets": [
+                "default"
+              ],
+              "integration": {
+                "adhoc": true,
+                "ci": true,
+                "release": false
+              },
+              "results": {
+                "ci": {
+                  "name": "license_finder results",
+                  "location": "https://github.com/ossf/best-practices-badge/actions/workflows/license_finder.yml",
+                  "predicate-uri": "https://intoto.other"
+                }
+              }
+            },
+            {
+              "name": "OpenSSF Scorecard",
+              "type": "other",
+              "comment": "OpenSSF Scorecard assesses the repository's supply-chain security\npractices. It runs in continuous integration.\n",
+              "rulesets": [
+                "default"
+              ],
+              "integration": {
+                "adhoc": true,
+                "ci": true,
+                "release": false
+              },
+              "results": {
+                "ci": {
+                  "name": "OpenSSF Scorecard results",
+                  "location": "https://github.com/ossf/best-practices-badge/actions/workflows/scorecard.yml",
+                  "predicate-uri": "https://intoto.other"
+                }
+              }
+            }
+          ]
+        },
+        "documentation": {
+          "contributing-guide": "https://github.com/ossf/best-practices-badge/blob/main/CONTRIBUTING.md",
+          "dependency-management-policy": "https://github.com/ossf/best-practices-badge/blob/main/CONTRIBUTING.md#reuse-supply-chain",
+          "governance": "https://github.com/ossf/best-practices-badge/blob/main/docs/governance.md",
+          "review-policy": "https://github.com/ossf/best-practices-badge/blob/main/CONTRIBUTING.md#two-person-review",
+          "security-policy": "https://github.com/ossf/best-practices-badge/blob/main/SECURITY.md"
+        }
+      }
+    }
   },
   {
     "target": "ossf/scorecard",
@@ -567,13 +795,6 @@
     }
   },
   {
-    "target": "ossf/security-baseline",
-    "owner": "ossf",
-    "repo": "security-baseline",
-    "status": "not-found",
-    "error": "security insights file not found: ossf/security-baseline"
-  },
-  {
     "target": "https://github.com/privateerproj/pvtr/blob/main/.github/security-insights.yml",
     "owner": "privateerproj",
     "repo": "pvtr",
@@ -1088,7 +1309,7 @@
     "repo": "guac",
     "path": "SECURITY-INSIGHTS.yml",
     "status": "invalid",
-    "error": "error unmarshalling SI: [9:3] unknown field \"changelog\"\n   6 |   commit-hash: 24dc68f69cc0ceb9783fbbae8f45893577f6a3de\n   7 |   project-url: https://github.com/guacsec/guac\n   8 |   project-release: '0.2.0'\n\u003e  9 |   changelog: https://github.com/guacsec/guac/releases\n         ^\n  10 |   license: https://github.com/guacsec/guac/blob/main/LICENSE\n  11 | project-lifecycle:\n  12 |   status: active\n  13 |   ",
+    "error": "error unmarshalling SI: [3:3] unknown field \"expiration-date\"\n   1 | header:\n   2 |   schema-version: 1.0.0\n\u003e  3 |   expiration-date: '2023-10-04T10:10:09.000Z'\n         ^\n   4 |   last-updated: '2023-10-04'\n   5 |   last-reviewed: '2023-10-04'\n   6 |   commit-hash: 24dc68f69cc0ceb9783fbbae8f45893577f6a3de\n   7 |   ",
     "schema-version": "1.0.0"
   },
   {
