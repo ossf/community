@@ -158,52 +158,42 @@ projects:
   openssf_url: https://openssf.org/projects/sbomit/
   logo: https://raw.githubusercontent.com/ossf/artwork/a2fab1660b77cafa00925666bb8f07596e86e1a9/projects/sbomit/sbomit_icon.png
   description: >-
-    An SBOM-format-independent method that embeds in-toto and Witness attestations into Software
-    Bills of Materials, cryptographically validating the steps performed across the software
-    supply chain.
+    Generates Software Bills of Materials from in-toto and Witness build attestations, resolving
+    the files a build actually touched into packages and writing the result as SPDX or CycloneDX.
   kind: project
   relationships:
   - kind: consumes
     target: in-toto-attestation
-    status: needs-review
+    status: confirmed
     note: >-
-      Embeds in-toto and Witness attestations into the SBOMs it processes.
+      Reads Witness-generated in-toto statements, either bare or wrapped in a DSSE envelope, containing build materials, file access during command execution, generated artifacts, and network requests when captured.
   - kind: produces
     target: sbom
-    status: needs-review
+    status: confirmed
     note: >-
-      Outputs SBOMs carrying embedded attestations for each supply-chain step.
+      Generates SPDX 2.3 or CycloneDX 1.4 and 1.5 SBOMs from build attestation evidence, optionally combined with an existing component catalog.
   personas:
   - id: developer
     note: >-
-      Generates an SBOM whose entries are backed by signed attestations of how each component
-      was actually built.
+      Generates an SBOM from an attested build, identifying packages observed during builds across Python, Go, Rust, JavaScript, and Java ecosystems.
   - id: security
     note: >-
-      Validates the in-toto attestations carried inside an SBOM to confirm the supply-chain
-      steps behind every listed component.
+      Uses the build-evidence SBOM to tell dependencies that really took part in a build from
+      ones that were only declared, focusing vulnerability triage on what was built.
   - id: devops
     note: >-
-      Produces attestation-backed SBOMs as a release step so provenance travels with the component
-      inventory automatically.
-  - id: package-manager
-    note: >-
-      Distributes SBOMs whose contents are cryptographically tied to verifiable build steps,
-      raising the trust of served packages.
+      Records the build with Witness in the pipeline and generates the SBOM from the attestation
+      as a release step.
   problems:
-  - id: build-provenance
-    note: >-
-      Binds in-toto and Witness attestations to SBOM entries so each component carries verifiable
-      proof of how it was built.
   - id: dependency-visibility
     note: >-
-      Produces a standard SBOM as the carrier for that provenance, keeping the component inventory
-      and its evidence together.
-  - id: artifact-signing
+      Derives the component inventory from what the build was observed to use, optionally merged
+      with a Syft or Trivy catalog or an existing SBOM.
+  - id: build-provenance
     note: >-
-      Relies on signed attestations over components, so the bill of materials itself becomes
-      cryptographically verifiable.
-  compatible_with: [protobom, slsa, sigstore]
+      Builds the SBOM from an in-toto attestation of the build, so each listed package traces
+      back to the attested paths and network requests it was identified from.
+  compatible_with: [protobom, slsa]
 - id: openbao
   name: OpenBao
   insights: https://github.com/openbao/openbao/blob/main/.github/security-insights.yml
